@@ -10,6 +10,7 @@ import com.gousade.entity.query.ChiralCarbonCaptchaQuery;
 import com.gousade.service.ChiralCarbonCaptchaService;
 import com.gousade.util.ExcelUtils;
 import com.gousade.util.ImageUtils;
+import lombok.AllArgsConstructor;
 import lombok.val;
 import org.jetbrains.skija.Image;
 import org.springframework.stereotype.Service;
@@ -23,11 +24,15 @@ import java.util.stream.Collectors;
  * @author woxigousade <woxigsd@gmail.com>
  * @date 2022/12/03
  */
+@AllArgsConstructor
 @Service
 public class ChiralCarbonCaptchaServiceImpl implements ChiralCarbonCaptchaService {
+
+	private final MoleculeUtils moleculeUtils;
+
 	@Override
 	public ChiralCarbonCaptchaDTO getChiralCarbonCaptcha(ChiralCarbonCaptchaQuery query) {
-		Molecule molecule = MoleculeUtils.getInstance().randomMolecule();
+		Molecule molecule = moleculeUtils.randomMolecule();
 		val cfg = initMoleculeConfig(molecule);
 		val chiralCarbons = ChiralCarbonHelper.getMoleculeChiralCarbons(molecule);
 		List<String> regions = chiralCarbons.stream().map(index -> {

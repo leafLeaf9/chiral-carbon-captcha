@@ -7,10 +7,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
+import org.springframework.stereotype.Component;
 import org.springframework.util.StopWatch;
 
+import javax.annotation.PostConstruct;
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -24,20 +25,15 @@ import java.util.Random;
  * @date 2022/12/03
  */
 @Slf4j
-//@Component
+@Component
 public class MoleculeUtils {
-	private static final List<Molecule> molecules = init();
+	private List<Molecule> molecules;
 
-	/*@Autowired
-	private ResourceLoader resourceLoader;*/
-
-	private MoleculeUtils() {
-	}
-
-	private static List<Molecule> init() {
+	@PostConstruct
+	public void init() {
 		List<Molecule> result = new ArrayList<>();
 		String locationPattern = ResourcePatternResolver.CLASSPATH_ALL_URL_PREFIX
-				+ String.join(File.separator, "static", "captcha", "carbon", "mol", "*.mol");
+				+ "static/captcha/carbon/mol/*.mol";
 //		ResourcePatternUtils.getResourcePatternResolver(resourceLoader)
 		StopWatch stopWatch = new StopWatch();
 		stopWatch.start();
@@ -63,18 +59,11 @@ public class MoleculeUtils {
 		}
 		stopWatch.stop();
 		log.info("初始化碳分子库用时{}毫秒,共{}个分子文件。", stopWatch.getTotalTimeMillis(), result.size());
-		return result;
-	}
-
-	public static MoleculeUtils getInstance() {
-		return InstanceHolder.INSTANCE;
+		molecules = result;
 	}
 
 	public Molecule randomMolecule() {
 		return molecules.get(new Random().nextInt(molecules.size()));
 	}
 
-	private static class InstanceHolder {
-		private static final MoleculeUtils INSTANCE = new MoleculeUtils();
-	}
 }
