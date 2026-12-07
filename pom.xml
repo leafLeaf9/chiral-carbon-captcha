@@ -8,7 +8,7 @@
 		<version>2.7.18</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.gousade</groupId>
+	<groupId>com.leaf</groupId>
 	<artifactId>chiral-carbon-captcha</artifactId>
 	<version>0.0.1</version>
 	<name>chiral-carbon-captcha</name>
@@ -22,9 +22,9 @@
 
 	<developers>
 		<developer>
-			<id>woxigousade</id>
-			<name>woxigousade</name>
-			<email>woxigsd@gmail.com</email>
+			<id>leaf</id>
+			<name>laef</name>
+			<email>53334104+leafleaf9@users.noreply.github.com</email>
 		</developer>
 	</developers>
 

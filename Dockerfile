@@ -1,5 +1,5 @@
 FROM ubuntu:latest
-MAINTAINER woxigousade
+MAINTAINER leaf
 
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US.UTF-8
 ENV LC_ALL=en_US.UTF-8
@@ -30,7 +30,7 @@ ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-Dspring.profiles.
 ## 第二阶段：基于ubuntu运行jar包
 #FROM ubuntu:20.04
 #
-#MAINTAINER woxigousade
+#MAINTAINER leaf
 #
 #ENV LANG=en_US.UTF-8 LANGUAGE=en_US.UTF-8
 #ENV LC_ALL=en_US.UTF-8

@@ -50,8 +50,8 @@ http://localhost:9999/swagger-ui/index.html#/chiral-carbon-captcha-controller/ge
 https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/CURRENT-Full/SDF/
 
 默认添加了1W+个.mol文件，如果还想自行添加，可以在上述地址下载sdf文件，
-并使用com.gousade.captcha.SdfUtilsTests#splitSDFFile工具进行文件拆分，
-com.gousade.captcha.filterChiralFiles获取包含手性碳原子的文件，
+并使用com.leaf.captcha.SdfUtilsTests#splitSDFFile工具进行文件拆分，
+com.leaf.captcha.filterChiralFiles获取包含手性碳原子的文件，
 放入src/main/resources/static/captcha/carbon/mol目录即可。
 
 # Reference
